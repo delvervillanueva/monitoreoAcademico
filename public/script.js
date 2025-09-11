@@ -1,26 +1,52 @@
+let token = null;
 let currentId = null;
-const evtSource = new EventSource('/events');
+let evtSource = null;
 
-evtSource.onmessage = e => {
-  const data = JSON.parse(e.data);
-  if (currentId && data.studentId === currentId) {
-    const li = document.createElement('li');
-    const status = data.record.present ? 'Presente' : 'Ausente';
-    li.textContent = `${new Date(data.record.timestamp).toLocaleString()} - ${data.record.course}: ${status}`;
-    document.getElementById('attendance').appendChild(li);
+async function login() {
+  const username = document.getElementById('user').value;
+  const password = document.getElementById('pass').value;
+  const res = await fetch('/api/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password })
+  });
+  if (!res.ok) {
+    alert('Credenciales inválidas');
+    return;
   }
-};
+  const data = await res.json();
+  token = data.token;
+  currentId = data.studentId;
+  document.getElementById('login').style.display = 'none';
+  document.getElementById('panel').style.display = 'block';
+  await loadStudent();
+  connectEvents();
+}
+
+function connectEvents() {
+  evtSource = new EventSource(`/events?token=${token}`);
+  evtSource.onmessage = e => {
+    const data = JSON.parse(e.data);
+    if (data.studentId === currentId) {
+      const li = document.createElement('li');
+      const status = data.record.present ? 'Presente' : 'Ausente';
+      li.textContent = `${new Date(data.record.timestamp).toLocaleString()} - ${data.record.course}: ${status}`;
+      document.getElementById('attendance').appendChild(li);
+    }
+  };
+}
 
 async function loadStudent() {
-  const id = document.getElementById('studentId').value;
-  const res = await fetch(`/api/students/${id}`);
+  const res = await fetch(`/api/students/${currentId}`, {
+    headers: { Authorization: `Bearer ${token}` }
+  });
   if (!res.ok) {
-    alert('Estudiante no encontrado');
+    alert('No se pudo cargar el estudiante');
     return;
   }
   const student = await res.json();
-  currentId = student.id;
-  document.getElementById('info').innerText = `${student.name} - Progreso: ${JSON.stringify(student.progress)}`;
+  document.getElementById('studentName').innerText = student.name;
+  document.getElementById('progress').innerText = JSON.stringify(student.progress);
   const list = document.getElementById('attendance');
   list.innerHTML = '';
   student.attendance.forEach(record => {

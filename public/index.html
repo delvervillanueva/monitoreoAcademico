@@ -6,16 +6,19 @@
 </head>
 <body>
   <h1>Monitoreo Académico y Asistencia</h1>
-  <label for="studentId">ID del estudiante:</label>
-  <input id="studentId" />
-  <button onclick="loadStudent()">Cargar</button>
-
-  <h2>Información</h2>
-  <div id="info"></div>
-
-  <h2>Asistencia</h2>
-  <ul id="attendance"></ul>
-
+  <div id="login">
+    <h2>Ingreso para padres</h2>
+    <input id="user" placeholder="Usuario" />
+    <input id="pass" type="password" placeholder="Contraseña" />
+    <button onclick="login()">Entrar</button>
+  </div>
+  <div id="panel" style="display:none;">
+    <h2 id="studentName"></h2>
+    <h3>Progreso</h3>
+    <div id="progress"></div>
+    <h3>Asistencia</h3>
+    <ul id="attendance"></ul>
+  </div>
   <script src="/script.js"></script>
 </body>
 </html>
