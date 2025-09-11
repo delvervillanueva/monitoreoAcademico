@@ -1,0 +1,15 @@
+{
+  "name": "monitoreoacademico",
+  "version": "1.0.0",
+  "description": "Plataforma web para monitoreo académico y control de asistencia universitaria",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {}
+}
