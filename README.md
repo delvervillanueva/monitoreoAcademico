@@ -4,10 +4,9 @@ Aplicación de ejemplo para monitoreo académico y control de asistencia univers
 
 ## Inicio
 
-Instalar dependencias y ejecutar el servidor:
+Ejecutar el servidor:
 
 ```bash
-npm install
 npm start
 ```
 
@@ -16,7 +15,7 @@ El panel mostrará el progreso académico y la asistencia del estudiante asociad
 
 ## Endpoints
 
-- `POST /api/login` – autentica al padre y devuelve un token JWT.
+- `POST /api/login` – autentica al padre y devuelve un token firmado.
 - `GET /api/students/:id` – información académica y asistencia. Requiere encabezado `Authorization: Bearer <token>`.
 - `POST /api/attendance` – registra asistencia `{ studentId, course, present }`. Requiere token.
 - `GET /events?token=...` – canal SSE que envía actualizaciones de asistencia en tiempo real.
